@@ -1,0 +1,129 @@
+{
+ "data": "made-up lots with injected faults",
+ "lots": 60,
+ "clean_lots": 20,
+ "settings": {
+  "outlier_score": 6.0,
+  "cluster_score": 1.5,
+  "cluster_neighbours": 4,
+  "cluster_dies": 4,
+  "drift_t": 3.0
+ },
+ "kinds": {
+  "outlier": {
+   "found": 604,
+   "missed": 334,
+   "false": 184,
+   "precision": 0.766,
+   "precision_95": [
+    0.736,
+    0.795
+   ],
+   "recall": 0.644,
+   "recall_95": [
+    0.613,
+    0.674
+   ],
+   "recall_by_size": {
+    "4-5": {
+     "found": 29,
+     "injected": 169
+    },
+    "5-6": {
+     "found": 49,
+     "injected": 148
+    },
+    "6-8": {
+     "found": 228,
+     "injected": 293
+    },
+    "8-10": {
+     "found": 298,
+     "injected": 328
+    }
+   },
+   "false_by_test": {
+    "gate_leakage": 184
+   },
+   "false_alarms_per_clean_lot": 3.45
+  },
+  "cluster": {
+   "found": 146,
+   "missed": 86,
+   "false": 15,
+   "precision": 0.907,
+   "precision_95": [
+    0.852,
+    0.943
+   ],
+   "recall": 0.629,
+   "recall_95": [
+    0.566,
+    0.689
+   ],
+   "recall_by_size": {
+    "1.5-2": {
+     "found": 9,
+     "injected": 51
+    },
+    "2-2.5": {
+     "found": 26,
+     "injected": 50
+    },
+    "2.5-3": {
+     "found": 30,
+     "injected": 40
+    },
+    "3-4": {
+     "found": 81,
+     "injected": 91
+    }
+   },
+   "false_by_test": {
+    "gate_leakage": 7,
+    "switching_time": 3,
+    "supply_current": 3,
+    "threshold_voltage": 1,
+    "on_resistance": 1
+   },
+   "false_alarms_per_clean_lot": 0.15
+  },
+  "drift": {
+   "found": 55,
+   "missed": 3,
+   "false": 2,
+   "precision": 0.965,
+   "precision_95": [
+    0.881,
+    0.99
+   ],
+   "recall": 0.948,
+   "recall_95": [
+    0.859,
+    0.982
+   ],
+   "recall_by_size": {
+    "0.3-0.6": {
+     "found": 5,
+     "injected": 8
+    },
+    "0.6-1": {
+     "found": 8,
+     "injected": 8
+    },
+    "1-2": {
+     "found": 21,
+     "injected": 21
+    },
+    "2-3": {
+     "found": 21,
+     "injected": 21
+    }
+   },
+   "false_by_test": {
+    "switching_time": 2
+   },
+   "false_alarms_per_clean_lot": 0.05
+  }
+ }
+}
