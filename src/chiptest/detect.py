@@ -12,9 +12,9 @@ from chiptest import analysis
 class Settings:
     """Detection limits. Chosen with `chiptest tune` on seeds 0-19 only."""
 
-    outlier_score: float = 4.0  # flag a die this many robust sigmas from the median
+    outlier_score: float = 6.0  # flag a die this many robust sigmas from the median
     cluster_score: float = 1.5  # a die this far away can be part of a cluster
-    cluster_neighbours: int = 3  # and it needs this many neighbours like it
+    cluster_neighbours: int = 4  # and it needs this many neighbours like it
     cluster_dies: int = 4  # report a cluster with at least this many such dies
     drift_t: float = 3.0  # flag a slope this many standard errors from zero
 

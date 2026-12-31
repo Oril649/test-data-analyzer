@@ -166,7 +166,7 @@ TUNING_STEPS: list[tuple[str, list[dict[str, Any]]]] = [
             for score, neighbours, dies in product((1.25, 1.5, 1.75, 2.0), (3, 4), (3, 4, 6))
         ],
     ),
-    ("outlier", [{"outlier_score": s} for s in (3.5, 4.0, 4.5, 5.0, 5.5, 6.0)]),
+    ("outlier", [{"outlier_score": s} for s in (4.0, 5.0, 5.5, 6.0, 6.5, 7.0, 8.0)]),
     ("drift", [{"drift_t": t} for t in (2.0, 2.5, 3.0, 3.5, 4.0, 5.0)]),
 ]
 
