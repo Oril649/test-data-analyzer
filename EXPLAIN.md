@@ -1,6 +1,6 @@
 # EXPLAIN: how this project works
 
-Notes for Ori. Read this next to the code. Every part is small enough to explain in a few sentences.
+Read this next to the code. Every part is small enough to explain in a few sentences.
 
 ## The idea in 30 seconds
 
