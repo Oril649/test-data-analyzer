@@ -135,7 +135,9 @@ def capability(conn: sqlite3.Connection, lot: str) -> list[Capability]:
                AVG(value) AS mean,
                SUM((value - lot_mean) * (value - lot_mean)) AS total_squares,
                SUM((value - wafer_mean) * (value - wafer_mean)) AS within_squares
-        FROM with_means GROUP BY test ORDER BY test
+        FROM with_means GROUP BY test
+        HAVING COUNT(DISTINCT value) > 2   -- a 0/1 pass flag has no useful Cpk
+        ORDER BY test
         """,
         (lot,),
     ).fetchall()

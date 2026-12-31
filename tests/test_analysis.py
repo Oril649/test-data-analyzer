@@ -86,3 +86,8 @@ def test_wafer_map_leaves_out_dies_without_position(conn):
     load_measurements(conn, [make(1, "D1", x=2, y=-3), make(1, "D2", x=None, y=None)])
     rows = analysis.wafer_map(conn, "L1", "W1", "volt")
     assert [(r["part"], r["x"], r["y"]) for r in rows] == [("D1", 2, -3)]
+
+
+def test_pass_flag_gets_no_capability(conn):
+    load_measurements(conn, [make(i % 2, f"D{i}", lower=None, upper=0.5) for i in range(10)])
+    assert analysis.capability(conn, "L1") == []
