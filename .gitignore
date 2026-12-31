@@ -1,0 +1,16 @@
+# Python
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+build/
+dist/
+
+# Generated or downloaded data (rebuild with `make data` or `make secom`)
+data/
+
+# Local notes and system files
+PROGRESS.md
+.DS_Store
