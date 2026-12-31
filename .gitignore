@@ -14,3 +14,4 @@ data/
 # Local notes and system files
 PROGRESS.md
 .DS_Store
+.playwright-mcp/

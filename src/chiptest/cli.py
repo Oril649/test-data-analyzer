@@ -98,7 +98,11 @@ def cmd_evaluate(args: argparse.Namespace) -> int:
 def cmd_dashboard(args: argparse.Namespace) -> int:
     page = Path(__file__).with_name("dashboard.py")
     command = [sys.executable, "-m", "streamlit", "run", str(page)]
-    options = ["--server.address=localhost", "--browser.gatherUsageStats=false"]
+    options = [
+        "--server.address=localhost",
+        "--browser.gatherUsageStats=false",
+        "--theme.base=light",
+    ]
     return subprocess.call([*command, *options, "--", args.db])
 
 
