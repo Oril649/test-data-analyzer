@@ -16,7 +16,7 @@ You need Python 3.10 or newer and `make` (macOS or Linux).
 make run
 ```
 
-This creates a virtual environment, installs the tool, creates one made-up lot, loads it and opens the dashboard at <http://localhost:8501>. Stop it with Ctrl+C. The environment needs about 400 MB.
+This creates a virtual environment, installs the tool, creates one made-up lot, loads it and opens the dashboard at <http://localhost:8501>. Stop it with Ctrl+C. The environment needs about 450 MB.
 
 Run all checks (lint, format, types and tests):
 

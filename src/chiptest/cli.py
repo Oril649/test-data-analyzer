@@ -100,6 +100,7 @@ def cmd_dashboard(args: argparse.Namespace) -> int:
     command = [sys.executable, "-m", "streamlit", "run", str(page)]
     options = [
         "--server.address=localhost",
+        "--server.showEmailPrompt=false",
         "--browser.gatherUsageStats=false",
         "--theme.base=light",
     ]
