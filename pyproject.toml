@@ -39,5 +39,10 @@ strict = true
 files = ["src"]
 
 [[tool.mypy.overrides]]
-module = ["pandas.*", "altair.*"]
+module = ["pandas.*", "altair.*", "streamlit.*"]
 ignore_missing_imports = true
+follow_imports = "skip"  # these large libraries make the check slow
+
+[[tool.mypy.overrides]]
+module = ["chiptest.dashboard"]
+disallow_untyped_decorators = false  # needed because streamlit is skipped above

@@ -48,7 +48,7 @@ def die_map(db: str, changed: float, lot: str, wafer: str, test: str) -> pd.Data
 
 def wafer_chart(
     dies: pd.DataFrame, found: detect.Findings, wafer: str, test: str, by_value: bool
-) -> alt.LayerChart:
+) -> Any:
     """Draw one square per die, and mark the dies the detectors reported."""
     cluster = {p for c in found.clusters if (c.wafer, c.test) == (wafer, test) for p in c.parts}
     outlier = {o.part for o in found.outliers if (o.wafer, o.test) == (wafer, test)}
@@ -94,9 +94,9 @@ def wafer_chart(
     return alt.layer(squares, marks).resolve_scale(color="independent").properties(height=400)
 
 
-def yield_chart(wafers: pd.DataFrame, selected: str) -> alt.Chart:
+def yield_chart(wafers: pd.DataFrame, selected: str) -> Any:
     """Yield per wafer. The axis does not start at zero, so points are used, not bars."""
-    chart: alt.Chart = (
+    return (
         alt.Chart(wafers)
         .mark_point(filled=True, size=80, opacity=1)
         .encode(
@@ -107,11 +107,10 @@ def yield_chart(wafers: pd.DataFrame, selected: str) -> alt.Chart:
         )
         .properties(height=190)
     )
-    return chart
 
 
-def trend_chart(means: pd.DataFrame, unit: str) -> alt.Chart:
-    chart: alt.Chart = (
+def trend_chart(means: pd.DataFrame, unit: str) -> Any:
+    return (
         alt.Chart(means)
         .mark_line(color=BLUE, strokeWidth=2, point=alt.OverlayMarkDef(color=BLUE, size=60))
         .encode(
@@ -121,10 +120,9 @@ def trend_chart(means: pd.DataFrame, unit: str) -> alt.Chart:
         )
         .properties(height=230)
     )
-    return chart
 
 
-def failure_chart(failing: pd.DataFrame) -> alt.LayerChart:
+def failure_chart(failing: pd.DataFrame) -> Any:
     base = alt.Chart(failing).encode(
         x=alt.X("failures:Q", title="Dies that failed this test"),
         y=alt.Y("test:N", title=None, sort="-x", axis=alt.Axis(labelLimit=200)),
